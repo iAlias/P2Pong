@@ -188,12 +188,13 @@
 				ballY += ballYVelocity;
 			}
 
+			// Calculate ball center Y for collision detection
+			var ballCenterY:Number = ballY + (ball.height / 2);
 			
 			if (playingRight)
 			{
 				// check right paddle hit
 				// Ball center Y is (ballY + ball.height/2), check if it's within paddle Y range
-				var ballCenterY:Number = ballY + (ball.height / 2);
 				if ((ballCenterY < (paddle.y + paddle.height)) && (ballCenterY > paddle.y) && ((ballX + ball.width - width) >= paddle.x))
 				{
 					ballXVelocity *= -1;
@@ -219,7 +220,6 @@
 			{
 				// check left paddle hit
 				// Ball center Y is (ballY + ball.height/2), check if it's within paddle Y range
-				var ballCenterY:Number = ballY + (ball.height / 2);
 				if ((ballCenterY < (paddle.y + paddle.height)) && (ballCenterY > paddle.y) && (ballX <= (paddle.x + paddle.width)))
 				{
 					ballXVelocity *= -1;
