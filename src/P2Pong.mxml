@@ -4,6 +4,12 @@
 	
 	<fx:Script>
 		<![CDATA[
+		import flash.net.NetConnection;
+		import flash.net.NetGroup;
+		import flash.net.GroupSpecifier;
+		import flash.events.NetStatusEvent;
+		import flash.display.StageAspectRatio;
+		
 		private var netGroup:NetGroup;
 		private var draggingPaddle:Boolean;
 		private var lastStageY:Number;
@@ -182,11 +188,14 @@
 				ballY += ballYVelocity;
 			}
 
+			// Calculate ball center Y for collision detection
+			var ballCenterY:Number = ballY + (ball.height / 2);
 			
 			if (playingRight)
 			{
 				// check right paddle hit
-				if (((ballY + 25) < (paddle.y + paddle.height)) && ((ballY + 25) > paddle.y) && ((ballX + ball.width - width) >= paddle.x))
+				// Ball center Y is (ballY + ball.height/2), check if it's within paddle Y range
+				if ((ballCenterY < (paddle.y + paddle.height)) && (ballCenterY > paddle.y) && ((ballX + ball.width - width) >= paddle.x))
 				{
 					ballXVelocity *= -1;
 					ballX += ballXVelocity;
@@ -210,7 +219,8 @@
 			if (playingLeft)
 			{
 				// check left paddle hit
-				if (((ballY + 25) < (paddle.y + paddle.height)) && ((ballY + 25) > paddle.y) && (ballX <= (paddle.x + paddle.width)))
+				// Ball center Y is (ballY + ball.height/2), check if it's within paddle Y range
+				if ((ballCenterY < (paddle.y + paddle.height)) && (ballCenterY > paddle.y) && (ballX <= (paddle.x + paddle.width)))
 				{
 					ballXVelocity *= -1;
 					ballX += ballXVelocity;
